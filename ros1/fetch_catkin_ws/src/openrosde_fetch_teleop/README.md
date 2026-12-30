@@ -63,7 +63,7 @@ rosservice call /fetch_switch_controllers "fetch_controller_name: 'velocity_cont
 This package does not launch the robot driver, controllers, or MoveIt. Before launching the teleoperation node, make sure the rest of the Fetch stack is available in your ROS graph:
 
 - A running Fetch (real robot or Gazebo simulation) publishing `/joint_states` and accepting the `arm_controller/cartesian_twist/command` topic.
-- The `robot_controllers/CartesianTwistController` available under `arm_controller/cartesian_twist`. On the real robot this is part of the onboard controller configuration. In the OpenRoSDE Gazebo simulation it is added by the patch `patches/ros/fetch_catkin_ws/src/fetch_gazebo/0001-add-cartesian-twist-controller.patch`.
+- The `robot_controllers/CartesianTwistController` available under `arm_controller/cartesian_twist`. On the real robot this is part of the onboard controller configuration. In the OpenRoSDE Gazebo simulation it is added by the patch `patches/ros1/fetch_catkin_ws/src/fetch_gazebo/0001-add-cartesian-twist-controller.patch`.
 
 ## Simulation Note
 

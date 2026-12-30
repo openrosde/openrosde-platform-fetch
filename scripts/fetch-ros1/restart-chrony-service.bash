@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# This script restarts the Chrony service on the Fetch robot by SSH, as 'RESTART-CHRONY-SERVICE.bash' calls it when 'fetch' is the active platform.
+# This script restarts the Chrony service on the Fetch robot by SSH, as 'RESTART-CHRONY-SERVICE.bash' calls it when 'fetch-ros1' is the active platform.
 # It runs with every 'OPENROSDE_*' variable exported by 'scripts/load-openrosde-env.bash'.
 #
-# Usage: bash ./scripts/fetch/restart-chrony-service.bash
+# Usage: bash ./scripts/fetch-ros1/restart-chrony-service.bash
 
 ################################################################################
 

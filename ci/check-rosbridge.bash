@@ -4,7 +4,7 @@
 # It starts 'ci/fetch_rosbridge_check.launch': the Fetch in Gazebo without a GUI ('gzserver' alone), 'rosbridge' on port 9090 as 'openrosde_launch:rosbridge_server_default.launch' starts it, and the relay of 'fetch_teleop_default.launch'.
 # The WebSocket client 'ci/check-rosbridge.py' then connects to port 9090 and checks '/clock', '/joint_states', '/tf', and '/tf_static', and that a 'geometry_msgs/TwistStamped' published on 'fetch_ee_cmd_vel' reaches '/arm_controller/cartesian_twist/command' through the relay.
 # It starts nothing in a container with a network interface other than the loopback that is up, so that only the simulated arm can move, as in the container of the CI, which is disconnected from every network before any check runs.
-# 'gitlab-ci/check-no-motion.bash' of the core allows its launch file, since 'ci/allowed-simulation-launches.txt' names it.
+# 'ci/check-no-motion.bash' of the core allows its launch file, since 'ci/allowed-simulation-launches.txt' names it.
 #
 # Usage: bash ./ci/check-rosbridge.bash [timeout]
 #
@@ -66,7 +66,7 @@ trap openrosde-fetch-stop-launch EXIT
 
 ################################################################################
 
-# Wait until no earlier check of the job listens on port 9090 any more, such as the 'rosbridge' of 'gitlab-ci/check-robot-model.bash' of the core, so that the client reaches the 'rosbridge' of this check.
+# Wait until no earlier check of the job listens on port 9090 any more, such as the 'rosbridge' of 'ci/check-robot-model.bash' of the core, so that the client reaches the 'rosbridge' of this check.
 for OPENROSDE_FETCH_WAITED_SECONDS in $(seq 1 30); do
   (echo > /dev/tcp/127.0.0.1/9090) > /dev/null 2>&1 || break
   sleep 1
