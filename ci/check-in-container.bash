@@ -12,9 +12,14 @@
 # Resolve the folder of the checks.
 OPENROSDE_FETCH_CI_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Check the Fetch over 'rosbridge' in a setup of the Fetch only, since a setup of another platform may still activate this repository.
+# Check the Fetch in a setup of the Fetch only, since a setup of another platform may still activate this repository.
 if [ "${OPENROSDE_ROBOT_PLATFORM}" != "fetch-ros1" ]; then
-  echo "Skipping the check of the Fetch over 'rosbridge', since the setup '$1' runs the platform '${OPENROSDE_ROBOT_PLATFORM}'."
+  echo "Skipping the checks of the Fetch, since the setup '$1' runs the platform '${OPENROSDE_ROBOT_PLATFORM}'."
   exit 0
 fi
+
+# Check the limits and the stop of the relay first, on commands and a clock that the check makes up, which starts no node.
+PYTHONDONTWRITEBYTECODE=1 python3 "${OPENROSDE_FETCH_CI_DIR}/check-relay.py" || exit 1
+
+# Check the Fetch over 'rosbridge'.
 bash "${OPENROSDE_FETCH_CI_DIR}/check-rosbridge.bash"

@@ -116,6 +116,7 @@ The following launch files are available for the Fetch Robotics Fetch platform (
 
 - A client publishes the commands on `fetch_ee_cmd_vel`, for example through `rosbridge` on port `9090` (`openrosde_launch:rosbridge_server_default.launch`), which the `tmux` sessions of the core start.
 - The relay clamps each command to small velocity limits, streams it at 20 Hz to `/arm_controller/cartesian_twist/command`, the Cartesian twist controller that the real Fetch loads, and sends zeros once the commands stop, so that the arm holds its pose.
+- The relay counts a command as stopped after one send period, 50 ms by default, so a client has to publish faster than 20 Hz to keep zeros from reaching the arm between its commands.
 - In Gazebo, the patch `patches/ros1/fetch_catkin_ws/src/fetch_gazebo/0001-add-cartesian-twist-controller.patch` adds that controller to the simulated Fetch.
 - The `tmux` panes of the platform start it in both environments.
 
