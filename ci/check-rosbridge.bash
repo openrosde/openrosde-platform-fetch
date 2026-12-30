@@ -43,10 +43,14 @@ export ROS_HOSTNAME=localhost
 unset ROS_IP
 export GAZEBO_MODEL_DATABASE_URI=
 
-# Stop every node of the launch file, Gazebo included, by stopping its process group, then print the end of its log when the check failed.
+# Print the end of the log of the launch file when the check failed, before the shutdown fills it, then stop every node of the launch file, Gazebo included, by stopping its process group.
 function openrosde-fetch-stop-launch () {
   local OPENROSDE_FETCH_CHECK_EXIT_CODE=$?
   local OPENROSDE_FETCH_WAITED_SECONDS
+  if [ "${OPENROSDE_FETCH_CHECK_EXIT_CODE}" -ne 0 ]; then
+    echo "End of the log of 'ci/fetch_rosbridge_check.launch':"
+    tail -n 80 "${OPENROSDE_FETCH_LAUNCH_LOG_FILE}"
+  fi
   if [ -n "${OPENROSDE_FETCH_LAUNCH_PID}" ]; then
     kill -INT -- "-${OPENROSDE_FETCH_LAUNCH_PID}" > /dev/null 2>&1
     for OPENROSDE_FETCH_WAITED_SECONDS in $(seq 1 30); do
@@ -54,10 +58,6 @@ function openrosde-fetch-stop-launch () {
       sleep 1
     done
     kill -KILL -- "-${OPENROSDE_FETCH_LAUNCH_PID}" > /dev/null 2>&1
-  fi
-  if [ "${OPENROSDE_FETCH_CHECK_EXIT_CODE}" -ne 0 ]; then
-    echo "End of the log of 'ci/fetch_rosbridge_check.launch':"
-    tail -n 80 "${OPENROSDE_FETCH_LAUNCH_LOG_FILE}"
   fi
   rm -f "${OPENROSDE_FETCH_LAUNCH_LOG_FILE}"
   exit "${OPENROSDE_FETCH_CHECK_EXIT_CODE}"
