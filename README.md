@@ -97,7 +97,7 @@ It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde
 - It also checks that no script of the CI can move a robot, and that the meshes of the workspaces convert into valid GLB files.
 
 The CI of the core of OpenRoSDE tests this platform at the commit that `ci/extensions.repos` of the core pins: it builds or reuses the image `ghcr.io/openrosde/fetch-ros1-devel`, builds the Catkin workspaces in it, and checks every launch entry point of the panes.
-It publishes the image as `dev` or `main` from those branches of the core, and under the tag of a release of the core, such as `v3.0.0`.
+It publishes the image as `dev` or `main` from those branches of the core, and under the tag of each release of the core.
 
 In the container of every setup of the Fetch, with no network, `ci/check-in-container.bash` runs `ci/check-rosbridge.bash`, which reaches the Fetch through `rosbridge` alone, as a teleoperation application does:
 
