@@ -39,15 +39,20 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
     bash ./SWITCH-ROBOT-PLATFORM.bash fetch-ros1
     ```
 
-4. Pull or build the Docker images, then run the container and build the Catkin workspaces:
+4. Pull or build the Docker images, then run the container:
 
     ```shell
     bash ./BUILD-DOCKER-IMAGE.bash
     bash ./RUN-DOCKER-CONTAINER.bash
+    ```
+
+5. Inside the container, build the Catkin workspaces:
+
+    ```shell
     openrosde-initialize-new-container
     ```
 
-5. Exit the container (`Ctrl+d`) and open the `tmux` session of the platform:
+6. Exit the container (`Ctrl+d`) and open the `tmux` session of the platform:
 
     ```shell
     bash ./RUN-TMUX-SESSION.bash
