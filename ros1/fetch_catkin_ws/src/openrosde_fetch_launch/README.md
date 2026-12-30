@@ -13,6 +13,7 @@ The Gazebo simulation wrappers in this package are:
 - `fetch_navigation_default_gazebo.launch`
 - `fetch_moveit_default.launch`
 - `fetch_rviz_default.launch`
+- `fetch_teleop_default.launch`
 
 Recommended startup order:
 
@@ -21,14 +22,14 @@ roslaunch openrosde_fetch_launch fetch_bringup_default_gazebo.launch
 roslaunch openrosde_fetch_launch fetch_navigation_default_gazebo.launch
 roslaunch openrosde_fetch_launch fetch_moveit_default.launch
 roslaunch openrosde_fetch_launch fetch_rviz_default.launch
+roslaunch openrosde_fetch_launch fetch_teleop_default.launch
 ```
 
 To start the same Gazebo stack in the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-gazebo
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 ```
-
 
 ## Real Robot
 
@@ -38,14 +39,15 @@ Recommended startup order:
 roslaunch openrosde_fetch_launch fetch_bringup_default_realworld.launch
 roslaunch openrosde_fetch_launch fetch_mapping_default.launch
 roslaunch openrosde_fetch_launch fetch_moveit_default.launch
+roslaunch openrosde_fetch_launch fetch_rviz_default.launch
+roslaunch openrosde_fetch_launch fetch_teleop_default.launch
 ```
 
 To start the same real robot stack in the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-realworld
 ```
-
 
 ## Launch Files
 
@@ -57,6 +59,7 @@ bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
 | `fetch_mapping_default.launch` | SLAM mapping (build_map) |
 | `fetch_moveit_default.launch` | MoveIt motion planning |
 | `fetch_rviz_default.launch` | RViz visualization |
+| `fetch_teleop_default.launch` | End effector teleoperation, with the relay of `openrosde_fetch_teleop` |
 
 ## FlexBE Behavior
 

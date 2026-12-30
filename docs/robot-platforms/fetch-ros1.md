@@ -50,9 +50,8 @@ OPENROSDE_ROS_REMOTE_HOSTNAME=fetch.local
 Start the Fetch Robotics Fetch Gazebo simulation using the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-gazebo
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 ```
-
 
 Or start the launch files manually in the Docker container:
 
@@ -81,9 +80,8 @@ bash ./RESTART-CHRONY-SERVICE.bash
 Start the Fetch Robotics Fetch real robot stack using the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-realworld
 ```
-
 
 Or start the launch files manually in the Docker container:
 

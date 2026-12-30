@@ -10,6 +10,7 @@ It holds the robot as sold, with its public drivers, on ROS 1 Noetic, and nothin
 - `env/fetch-ros1.env`, `docker/fetch-ros1-devel/Dockerfile`, and `docker/docker-compose-fetch-ros1.yaml`: The variables, the image layer, and the overlay of the platform.
 - `ros1/fetch_catkin_ws/src/`: The packages `openrosde_fetch_launch`, `openrosde_fetch_teleop`, and `openrosde_fetch_behaviors`, beside the submodule `fetch_gazebo`.
 - `patches/`: The patch of the submodule, which adds the Cartesian twist controller.
+- `scripts/fetch-ros1/`: The script that `RESTART-CHRONY-SERVICE.bash` of the core calls.
 - `tmux/fetch-ros1.panes`: The panes of the `tmux` sessions of the platform.
 - `docs/robot-platforms/fetch-ros1.md`: The guide of the platform.
 - `ci/`: The check of `rosbridge` with the robot in Gazebo.
@@ -67,7 +68,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 - Never publish a topic, call a service or an action, or start a node or a launch file that can move a real robot or its gripper, unless a person is with the robot and has asked for it.
 - Never run a script or open a layout that reaches the computer of a real robot or starts its drivers, such as `BRINGUP-ROS-ROBOT.bash` or `openrosde bringup`, `RESTART-CHRONY-SERVICE.bash` or `openrosde restart-chrony`, or a `default-realworld` layout, unless a person is with the robot and has asked for it.
-- Check a change in Gazebo first, and leave the test on the real robot to a person standing by it.
+- Check a change in simulation first, and leave the test on the real robot to a person standing by it.
 
 ### Working Rules
 

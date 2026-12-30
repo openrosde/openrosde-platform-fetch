@@ -1,4 +1,4 @@
-# Panes of the Fetch Robotics Fetch platform for 'RUN-TMUX-SESSION.bash', in the windows 'robot' and 'extra' of the session.
+# Panes of the Fetch Robotics Fetch platform for 'RUN-TMUX-SESSION.bash', in the window 'robot' of the session.
 # Each line reads '<layouts> <window> <launch-file> [<arg:=value> ...]', where '<layouts>' is '*' or a comma-separated list such as 'default-gazebo,default-realworld'.
 # The panes of the core, such as the FlexBE app and 'rosbridge', come from 'tmux/openrosde-ros1.panes'.
 
