@@ -88,7 +88,7 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 
 ## 🧪 Continuous Integration
 
-`.github/workflows/test-with-openrosde.yml` runs on every push to `main`, on every pull request, and by hand (`workflow_dispatch`).
+`.github/workflows/test-with-openrosde.yml` runs on every push to `dev` or `main`, on every pull request, and by hand (`workflow_dispatch`).
 It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde/.github/workflows/extension.yml@dev` with `core-ref: dev`, which publishes nothing:
 
 - It checks out the core on `dev` and clones the public extensions that `gitlab-ci/extensions.repos` of the core pins.
@@ -122,7 +122,8 @@ Report any issue of the scripts, the images, or the CI of OpenRoSDE in the issue
 ## 🤝 Contributing
 
 - This repository uses explicit commit messages following the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.
-- Open pull requests into `main`, where the workflow of [Continuous Integration](#-continuous-integration) tests them with the core.
+- Open pull requests into `dev`, where the workflow of [Continuous Integration](#-continuous-integration) tests them with the core.
+- [`AGENTS.md`](AGENTS.md) holds the rules of this repository, for people and AI agents alike.
 - This repository follows the conventions of the core, which [https://github.com/openrosde/openrosde/blob/dev/AGENTS.md](https://github.com/openrosde/openrosde/blob/dev/AGENTS.md) and [https://github.com/openrosde/openrosde/blob/dev/CONTRIBUTING.md](https://github.com/openrosde/openrosde/blob/dev/CONTRIBUTING.md) describe.
 - The contributing guide of the organization applies to this repository, which has none of its own: [https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md](https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md).
 - Report a security vulnerability privately, as the security policy of the organization describes: [https://github.com/openrosde/.github/blob/main/SECURITY.md](https://github.com/openrosde/.github/blob/main/SECURITY.md).

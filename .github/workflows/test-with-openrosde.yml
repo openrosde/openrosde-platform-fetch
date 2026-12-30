@@ -7,6 +7,7 @@ name: Test with OpenRoSDE
 on:
   push:
     branches:
+      - dev
       - main
   pull_request:
   # Lets a maintainer test the default branch again by hand, such as after a new version of the core.
