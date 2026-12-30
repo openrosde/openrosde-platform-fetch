@@ -4,14 +4,14 @@ Instructions for AI agents and people working on this repository, the platform o
 
 ## Repository Overview
 
-This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-fetch/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash fetch` selects it.
+This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-fetch/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash fetch-ros1` selects it.
 It holds the robot as sold, with its public drivers, on ROS 1 Noetic, and nothing else.
 
-- `env/fetch.env`, `docker/fetch-devel/Dockerfile`, and `docker/docker-compose-fetch.yaml`: The variables, the image layer, and the overlay of the platform.
-- `ros/fetch_catkin_ws/src/`: The packages `openrosde_fetch_launch`, `openrosde_fetch_teleop`, and `openrosde_fetch_behaviors`, beside the submodule `fetch_gazebo`.
+- `env/fetch-ros1.env`, `docker/fetch-ros1-devel/Dockerfile`, and `docker/docker-compose-fetch-ros1.yaml`: The variables, the image layer, and the overlay of the platform.
+- `ros1/fetch_catkin_ws/src/`: The packages `openrosde_fetch_launch`, `openrosde_fetch_teleop`, and `openrosde_fetch_behaviors`, beside the submodule `fetch_gazebo`.
 - `patches/`: The patch of the submodule, which adds the Cartesian twist controller.
-- `tmux/fetch.panes` and `terminator/fetch.config`: The panes of the terminal session, which stay the same in both files until Terminator leaves OpenRoSDE.
-- `docs/robot-platforms/fetch.md`: The guide of the platform.
+- `tmux/fetch-ros1.panes`: The panes of the `tmux` sessions of the platform.
+- `docs/robot-platforms/fetch-ros1.md`: The guide of the platform.
 - `ci/`: The check of `rosbridge` with the robot in Gazebo.
 
 <!-- shared-conventions:start -->
@@ -96,7 +96,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 ## Safety Rules
 
-- Never run `scripts/fetch/restart-chrony-service.bash` or open the `default-realworld` layout unless a person is with the robot and has asked for it, since the script reaches the computer of the robot by SSH and the layout connects to the real robot.
+- Never run `scripts/fetch-ros1/restart-chrony-service.bash` or open the `default-realworld` layout unless a person is with the robot and has asked for it, since the script reaches the computer of the robot by SSH and the layout connects to the real robot.
 - Start no launch file from a script of `ci/`, unless it is a simulation that `ci/allowed-simulation-launches.txt` names.
 - Add no setup, serial number, network address, or product binding of a company, since these live in a private extension of that company.
 - Record any new third-party software in `NOTICE`, and keep this repository under the Apache License 2.0.
@@ -106,6 +106,6 @@ Another section of this file can add to these rules or name an exception, and th
 ## Checking Commands
 
 - The workflow `test-with-openrosde.yml` tests every pull request with `dev` of the core on the setups that use this platform, and publishes nothing.
-- Check that no script of `ci/` can move a robot with `bash ./gitlab-ci/check-no-motion.bash extensions/openrosde-platform-fetch/ci`, run from the core that holds this clone in `extensions/`.
+- Check that no script of `ci/` can move a robot with `bash ./ci/check-no-motion.bash extensions/openrosde-platform-fetch/ci`, run from the core that holds this clone in `extensions/`.
 - Build the images and the workspaces on the Ubuntu development machine, as the Quick Start of `README.md` describes, or leave the full build to the CI and say so.
-- The core tests the commit of this repository that its `gitlab-ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
+- The core tests the commit of this repository that its `ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
