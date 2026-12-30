@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://openrosde.org/">
+    <img src="https://raw.githubusercontent.com/openrosde/.github/main/profile/assets/robots/fetch.svg" alt="Silhouette of the Fetch" width="192" height="192">
+  </a>
+</p>
+
 # OpenRoSDE Platform Fetch
 
 The Fetch Robotics Fetch platform of [OpenRoSDE](https://github.com/openrosde/openrosde), read "Open Robotic SDE", the open-source Software Development Environment for collaborative robotics research maintained by [Coarobo GK](https://coarobo.com/).
