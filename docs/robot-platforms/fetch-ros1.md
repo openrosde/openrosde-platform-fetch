@@ -73,9 +73,13 @@ bash ./RESTART-CHRONY-SERVICE.bash
 
 > [!NOTE]
 > The script connects to the robot via SSH using the default credentials (`fetch` / `robotics`).
-> The robot hostname is resolved from `OPENROSDE_ROBOT_HOSTNAME` in `env/fetch-ros1.env` (default: `fetch.local`).
+> The robot hostname comes from `OPENROSDE_ROBOT_HOSTNAME` in `.env.custom`, which the switch to the platform copies from `env/fetch-ros1.env` (default: `fetch.local`).
 
 ## 🤖 Real Robot Operation
+
+> [!WARNING]
+> The teleoperation is live as soon as `fetch_teleop_default.launch` runs, which the layout `default-realworld` opens too, and MoveIt moves the arm of the robot that it finds.
+> Keep a person beside the robot, with its stop button within reach, before you start either.
 
 Start the Fetch Robotics Fetch real robot stack using the `tmux` session of the platform:
 
@@ -99,7 +103,7 @@ The following launch files are available for the Fetch Robotics Fetch platform (
 | Launch File | Description |
 | --- | --- |
 | `fetch_bringup_default_gazebo.launch` | Fetch Robotics Fetch Gazebo simulation |
-| `fetch_bringup_default_realworld.launch` | Fetch Robotics Fetch real robot bringup |
+| `fetch_bringup_default_realworld.launch` | Placeholder that starts nothing, since the drivers of the Fetch run on the robot |
 | `fetch_navigation_default_gazebo.launch` | Navigation stack (Gazebo) |
 | `fetch_mapping_default.launch` | SLAM mapping (build_map) |
 | `fetch_moveit_default.launch` | MoveIt motion planning |
@@ -128,6 +132,9 @@ roslaunch openrosde_launch flexbe_app_default.launch
 ```
 
 Load the `Fetch Example Behavior` behavior in the FlexBE App and press **Start**.
+
+> [!WARNING]
+> The behavior drives the robot as soon as it starts, to fixed positions of the simulated world, so never start it with another map, and start it on the real robot only with a person beside it.
 
 ## 📜 Third-Party Software and Licensing
 

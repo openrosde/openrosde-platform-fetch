@@ -22,6 +22,9 @@ The origin of this node is the Fetch-era `fetch_servoing` package (author: Gusta
 
 ## Full Teleop Stack
 
+> [!WARNING]
+> The arm follows every command as soon as the launch file runs, so keep a person beside a real Fetch, with its stop button within reach, before you start it.
+
 ```shell
 roslaunch openrosde_fetch_teleop fetch_teleop.launch
 ```
