@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [4.0.0-beta.1] - 2026-12-31
+
+Version 4 of the Fetch follows the new names of OpenRoSDE, and stays on ROS 1, since no driver on ROS 2 was found for this robot.
+It goes with the core 4.0 of OpenRoSDE.
+It is a beta, since this version has never run on a real Fetch, so keep a person beside the robot, with its emergency stop at hand, for its first motions.
+When the twist commands of the arm end, they can overlap for some seconds with the pose that the arm goes back to hold (#3).
+
 ### Changed
 
 - **Breaking:** The platform on ROS 1 is now `fetch-ros1`, and its workspace moves from `ros/` to `ros1/` (#4).
@@ -32,5 +39,6 @@ Do not drive the arm of a real Fetch by twist commands: the relay turns an inval
 
 - The platform `fetch` runs the Fetch Robotics Fetch on ROS 1 Noetic, with MoveIt, navigation, a relay for twist commands of the arm, and Gazebo.
 
-[Unreleased]: https://github.com/openrosde/openrosde-platform-fetch/compare/v3.1.0...dev
+[Unreleased]: https://github.com/openrosde/openrosde-platform-fetch/compare/v4.0.0-beta.1...dev
+[4.0.0-beta.1]: https://github.com/openrosde/openrosde-platform-fetch/compare/v3.1.0...v4.0.0-beta.1
 [3.1.0]: https://github.com/openrosde/openrosde-platform-fetch/releases/tag/v3.1.0
