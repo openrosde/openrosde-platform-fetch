@@ -28,7 +28,7 @@ Another section of this file can add to these rules or name an exception, and th
 ### Permission & Review
 
 - Ask the person you work for before every `git add`, `git commit`, `git push`, `git merge`, `git rebase`, `git reset`, and branch deletion, and show the diff first.
-- Ask before opening, editing, closing, or merging an issue or a pull request, and before publishing a tag or a release, since everything here is public.
+- Ask before opening, editing, closing, or merging an issue or a pull request, before publishing a tag or a release, and before raising a version, since everything here is public.
 - Treat a permission as given for one change only, never for the next one, and never a finished task as permission to commit it.
 - Leave every change in the working tree until a person has reviewed it, then summarize what changed and propose the commit message.
 - Check `git status` and the current branch before starting, and ask before switching branches in a working tree that holds changes you did not make.
@@ -60,7 +60,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 - Read the Shared Workflow before opening a pull request or an issue, in `CONTRIBUTING.md` of this repository, or, where it holds none, in the default of the organization, at https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md.
 - Title a pull request as a Conventional Commit, and describe it with the sections Summary, Changes, Testing, Related, and Changelog.
-- Add one line under `## [Unreleased]` of `CHANGELOG.md` in a repository that keeps one, in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and write `None` under Changelog in one that keeps none.
+- Add one line under `## [Unreleased]` of `CHANGELOG.md` in a repository that keeps one, in the format of [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), and write `None` under Changelog in one that keeps none.
 - Title an issue with a plain descriptive sentence, never in the format of a commit, and categorize it with the labels of the repository.
 - Describe an issue with the sections Context, Decisions, Tasks, Outcome, and Related, leaving out those that do not apply.
 
@@ -74,6 +74,8 @@ Another section of this file can add to these rules or name an exception, and th
 
 - Change only what was asked, match the style of the file, and never reflow or reformat a line that the change does not touch.
 - Make a script safe to run twice, and guard every step that deletes or overwrites something.
+- Keep every working file, such as a script, a download, a log, or a draft, in the folder `_tmp/` at the root of the repository, which Git ignores, and never in `/tmp`, in another folder outside the repository, or in the scratch folder that an agent proposes, since a restart of the computer can erase them.
+- Empty `_tmp/` once its content has served, and move out first whatever is worth keeping.
 - Run the checks of the repository before reporting a change as done, and say plainly what was not checked.
 - Never invent a fact, a version, a path, a link, or a citation.
 - Update the documentation in the same change as the behavior it describes.
@@ -93,7 +95,7 @@ Another section of this file can add to these rules or name an exception, and th
 ## Repository Rules
 
 - Write a commit message without a scope.
-- Write `None` under Changelog in a pull request, since this repository keeps no `CHANGELOG.md`.
+- Add the number of the pull request to its line of `CHANGELOG.md`, such as `- The simulation runs without a screen (#4).`.
 - Follow Code Style of the `AGENTS.md` of the core for every Bash script, Dockerfile, Docker Compose file, launch file, and ROS package, at https://github.com/openrosde/openrosde/blob/dev/AGENTS.md#code-style.
 
 ## Safety Rules

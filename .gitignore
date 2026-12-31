@@ -1,3 +1,6 @@
+# Working files of a person or an agent, such as scripts, downloads, logs, and drafts:
+/_tmp/
+
 # Python auto-generated files:
 *.pyc
 __pycache__/
