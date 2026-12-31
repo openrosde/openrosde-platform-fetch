@@ -49,7 +49,7 @@ class FetchExampleBehaviorSM(Behavior):
 		# x:633 y:190, x:83 y:190
 		_state_machine = OperatableStateMachine(outcomes=['finished', 'failed'])
 		_state_machine.userdata.waypoint_1 = Pose2D(x=1.0, y=1.0, theta=3.14)
-		_state_machine.userdata.waypoint_2 = Pose2D(x=-1.0, y=-1.0, theta=0.0)
+		_state_machine.userdata.waypoint_2 = Pose2D(x=0.0, y=0.0, theta=0.0)
 
 		# Additional creation code can be added inside the following tags
 		# [MANUAL_CREATE]
