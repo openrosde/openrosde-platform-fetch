@@ -22,4 +22,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - The example behavior no longer drives to a waypoint inside a wall (#4).
 - The bringup reports a restart of the Chrony service that failed (#4).
 
-[Unreleased]: https://github.com/openrosde/openrosde-platform-fetch/commits/dev
+## [3.1.0] - 2026-12-31
+
+The first version of the Fetch in its own repository.
+It goes with the core 3.1 of OpenRoSDE.
+Do not drive the arm of a real Fetch by twist commands: the relay turns an invalid command into its speed limit, which the next version corrects.
+
+### Added
+
+- The platform `fetch` runs the Fetch Robotics Fetch on ROS 1 Noetic, with MoveIt, navigation, a relay for twist commands of the arm, and Gazebo.
+
+[Unreleased]: https://github.com/openrosde/openrosde-platform-fetch/compare/v3.1.0...dev
+[3.1.0]: https://github.com/openrosde/openrosde-platform-fetch/releases/tag/v3.1.0
