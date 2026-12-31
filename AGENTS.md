@@ -36,7 +36,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 ### Unattended Work
 
-- Treat every session as attended unless the request says otherwise, and ask as Permission & Review describes.
+- Treat every session as attended unless the request says otherwise, and ask as [Permission & Review](#permission--review) describes.
 - Take a request to work unattended, whether for an hour or overnight, as the permission to commit and push on the branches of that task, never on `dev` or `main`, and to open its pull requests, without asking for each step.
 - Set aside during unattended work every merge into `dev` or `main`, tag, release, deletion of a branch or of data, use of a real device, and command that can move a real robot, unless the request names it, then carry on with the rest and list in the final report what waits for a person.
 - Count as a real device any hardware outside the simulation, such as a robot, its computer, a gripper, or a camera.
@@ -59,7 +59,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 ### Pull Requests & Issues
 
-- Read the Shared Workflow before opening a pull request or an issue, in `CONTRIBUTING.md` of this repository, or, where it holds none, in the default of the organization, at https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md.
+- Read the [Shared Workflow](https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md#-shared-workflow) before opening a pull request or an issue, which `CONTRIBUTING.md` of this repository carries too, where it holds one.
 - Title a pull request as a Conventional Commit, and describe it with the sections Summary, Changes, Testing, Related, and Changelog.
 - Add one line under `## [Unreleased]` of `CHANGELOG.md` in a repository that keeps one, in the format of [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), and write `None` under Changelog in one that keeps none.
 - Title an issue with a plain descriptive sentence, never in the format of a commit, and categorize it with the labels of the repository.
@@ -90,6 +90,10 @@ Another section of this file can add to these rules or name an exception, and th
 - Write a heading in Title Case, with articles, short prepositions, and short conjunctions in lowercase unless they open it.
 - State in a guide or a document only what holds today, and leave history to the changelog and the commits.
 - Link a convention or a standard to its official website wherever a document relies on it, such as [Semantic Versioning](https://semver.org/), so that a reader or an agent can follow the link to the rules themselves.
+- Link every mention of a section or a page to it, with its title as the text of the link, such as `[Branch Names](#branch-names)` in the same file and `[Branch Names](source-code.md#branch-names)` from another file.
+- Write the address of a section as its heading in lowercase, with a hyphen for each space and without punctuation or emoji, so that `## 🔐 Signing Key` gives `#-signing-key`.
+- Copy the address of a section from its rendered page when the emoji of its heading is one such as `⚙️` or `🗂️`, since such an emoji leaves an invisible character in the address.
+- Use the address that a heading sets by hand where it has one, as the headings of the website do, such as `## ✅ Released {/* #released */}`.
 
 <!-- shared-conventions:end -->
 
@@ -97,7 +101,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 - Write a commit message without a scope.
 - Add the number of the pull request to its line of `CHANGELOG.md`, such as `- The simulation runs without a screen (#4).`.
-- Follow Code Style of the `AGENTS.md` of the core for every Bash script, Dockerfile, Docker Compose file, launch file, and ROS package, at https://github.com/openrosde/openrosde/blob/dev/AGENTS.md#code-style.
+- Follow [Code Style](https://github.com/openrosde/openrosde/blob/dev/AGENTS.md#code-style) of the `AGENTS.md` of the core for every Bash script, Dockerfile, Docker Compose file, launch file, and ROS package.
 
 ## Safety Rules
 
@@ -105,12 +109,12 @@ Another section of this file can add to these rules or name an exception, and th
 - Start no launch file from a script of `ci/`, unless it is a simulation that `ci/allowed-simulation-launches.txt` names.
 - Add no setup, serial number, network address, or product binding of a company, since these live in a private extension of that company.
 - Record any new third-party software in `NOTICE`, and keep this repository under the Apache License 2.0.
-- Never edit a submodule in place, and change it through a patch in `patches/`, as Submodule Patches of the `AGENTS.md` of the core describes.
+- Never edit a submodule in place, and change it through a patch in `patches/`, as [Submodule Patches](https://github.com/openrosde/openrosde/blob/dev/AGENTS.md#submodule-patches) of the `AGENTS.md` of the core describes.
 - Open an issue before changing the topic `fetch_ee_cmd_vel`, since other products use it.
 
 ## Checking Commands
 
 - The workflow `test-with-openrosde.yml` tests every pull request with `dev` of the core on the setups that use this platform, and publishes nothing.
 - Check that no script of `ci/` can move a robot with `bash ./ci/check-no-motion.bash extensions/openrosde-platform-fetch/ci`, run from the core that holds this clone in `extensions/`.
-- Build the images and the workspaces on the Ubuntu development machine, as the Quick Start of `README.md` describes, or leave the full build to the CI and say so.
+- Build the images and the workspaces on the Ubuntu development machine, as the [Quick Start](README.md#-quick-start) of `README.md` describes, or leave the full build to the CI and say so.
 - The core tests the commit of this repository that its `ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
