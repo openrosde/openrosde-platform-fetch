@@ -22,6 +22,9 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 | ------------ | ------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------ |
 | `fetch-ros1` | [Fetch Robotics Fetch](https://fetchrobotics.github.io/docs/) | ROS 1 Noetic | [docs/robot-platforms/fetch-ros1.md](docs/robot-platforms/fetch-ros1.md) |
 
+> [!WARNING]
+> The current version has not run on a real Fetch, so keep a person beside the robot, with its emergency stop at hand, for its first motions with it.
+
 ## 🚀 Quick Start
 
 1. Clone and set up the core of OpenRoSDE on the Ubuntu development machine, as its [Quick Start](https://github.com/openrosde/openrosde#-quick-start) describes:
