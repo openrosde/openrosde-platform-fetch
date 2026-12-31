@@ -16,9 +16,11 @@ trajectory position.
 Ported from the Fetch-era fetch_servoing package (author: Gustavo Garcia) into OpenRoSDE.
 """
 
+import math
+
 import rospy
 from rospy import Duration
-from geometry_msgs.msg import TwistStamped
+from geometry_msgs.msg import Twist, TwistStamped
 from sensor_msgs.msg import JointState
 from actionlib import SimpleActionClient
 from control_msgs.msg import FollowJointTrajectoryAction, FollowJointTrajectoryGoal
@@ -66,6 +68,10 @@ class FetchCartesianTwistControlNode(object):
 
     @staticmethod
     def _clamp(value, limit):
+        # Count a value that is not finite as zero, as the Cartesian twist controller does, since min and max would turn it into the limit.
+        if not math.isfinite(value):
+            rospy.logerr_throttle(1.0, "Twist command value is not finite: %f", value)
+            return 0.0
         return max(-limit, min(limit, value))
 
     def incoming_cmd_vel_callback(self, msg):
@@ -86,12 +92,19 @@ class FetchCartesianTwistControlNode(object):
         if self.incoming_cmd_vel is None or self.incoming_cmd_vel_last_timestamp is None:
             return
 
+        # Read the command, then its timestamp, then the clock, so that a command that arrives in between never gets a negative age.
+        command = self.incoming_cmd_vel
+        last_timestamp = self.incoming_cmd_vel_last_timestamp
+        command_age = rospy.Time.now() - last_timestamp
+        # Set a stale command to zero (deadman) so the arm holds its pose.
+        # The age is negative when the clock went back, such as after a reset of the simulation, and the command stays at zero once the clock catches up.
+        if not Duration(0) <= command_age <= Duration(self.send_period):
+            command.twist = Twist()
+
         velocity = TwistStamped()
         velocity.header.stamp = rospy.Time.now()
-        velocity.header.frame_id = self.incoming_cmd_vel.header.frame_id
-        if (rospy.Time.now() - self.incoming_cmd_vel_last_timestamp) <= Duration(self.send_period):
-            velocity.twist = self.incoming_cmd_vel.twist
-        # Otherwise leave the twist at zero (deadman) so the arm holds its pose.
+        velocity.header.frame_id = command.header.frame_id
+        velocity.twist = command.twist
         self.twist_pub.publish(velocity)
 
     def joint_state_callback(self, msg):

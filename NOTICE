@@ -32,8 +32,8 @@ SOFTWARE.
 Third-party software
 
 This repository pins `fetch_gazebo` of Fetch Robotics, Inc., https://github.com/fetchrobotics/fetch_gazebo, as a Git submodule that it does not redistribute, licensed under the BSD 3-Clause License, Copyright (c) 2015, Fetch Robotics Inc.
-The patch `patches/ros/fetch_catkin_ws/src/fetch_gazebo/0001-add-cartesian-twist-controller.patch` modifies `fetch_gazebo/config/default_controllers.yaml` of that submodule.
+The patch `patches/ros1/fetch_catkin_ws/src/fetch_gazebo/0001-add-cartesian-twist-controller.patch` modifies `fetch_gazebo/config/default_controllers.yaml` of that submodule.
 
-The image `fetch-devel`, built from `docker/fetch-devel/Dockerfile`, installs `ros-noetic-fetch-ros` of Fetch Robotics, Inc., https://github.com/fetchrobotics/fetch_ros, whose package `fetch_description` is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License, https://creativecommons.org/licenses/by-nc-sa/4.0/, and whose other packages are licensed under the BSD or the Apache License, Version 2.0, as each `package.xml` declares.
+The image `fetch-ros1-devel`, built from `docker/fetch-ros1-devel/Dockerfile`, installs `ros-noetic-fetch-ros` of Fetch Robotics, Inc., https://github.com/fetchrobotics/fetch_ros, whose package `fetch_description` is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License, https://creativecommons.org/licenses/by-nc-sa/4.0/, and whose other packages are licensed under the BSD or the Apache License, Version 2.0, as each `package.xml` declares.
 
-The node `ros/fetch_catkin_ws/src/openrosde_fetch_teleop/scripts/fetch_cartesian_twist_control.py` was ported into the SDE from the `fetch_servoing` package written by Gustavo Garcia.
+The node `ros1/fetch_catkin_ws/src/openrosde_fetch_teleop/scripts/fetch_cartesian_twist_control.py` was ported into the SDE from the `fetch_servoing` package written by Gustavo Garcia.

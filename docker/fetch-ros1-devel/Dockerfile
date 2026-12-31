@@ -4,7 +4,7 @@
 ################################################################################
 
 # Inherit from the OpenRoSDE base image which provides all common tools.
-ARG OPENROSDE_BASE_IMAGE=ghcr.io/openrosde/openrosde-base:main
+ARG OPENROSDE_BASE_IMAGE=ghcr.io/openrosde/openrosde-base-ros1:main
 FROM ${OPENROSDE_BASE_IMAGE}
 
 ################################################################################
@@ -31,7 +31,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ################################################################################
 
 # Set the platform identifier as an environment variable.
-ARG OPENROSDE_ROBOT_PLATFORM=fetch
+ARG OPENROSDE_ROBOT_PLATFORM=fetch-ros1
 ENV OPENROSDE_ROBOT_PLATFORM=${OPENROSDE_ROBOT_PLATFORM}
 
 # Pass variables for version traceability.

@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://openrosde.org/">
+    <img src="https://raw.githubusercontent.com/openrosde/.github/main/profile/assets/robots/fetch.svg" alt="Silhouette of the Fetch" width="192" height="192">
+  </a>
+</p>
+
 # OpenRoSDE Platform Fetch
 
 The Fetch Robotics Fetch platform of [OpenRoSDE](https://github.com/openrosde/openrosde), read "Open Robotic SDE", the open-source Software Development Environment for collaborative robotics research maintained by [Coarobo GK](https://coarobo.com/).
@@ -12,9 +18,12 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 
 ## 🤖 Robot Platform
 
-| Platform | Robot                                                         | ROS          | Documentation                                                  |
-| -------- | ------------------------------------------------------------- | ------------ | -------------------------------------------------------------- |
-| `fetch`  | [Fetch Robotics Fetch](https://fetchrobotics.github.io/docs/) | ROS 1 Noetic | [docs/robot-platforms/fetch.md](docs/robot-platforms/fetch.md) |
+| Platform     | Robot                                                         | ROS          | Documentation                                                            |
+| ------------ | ------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------ |
+| `fetch-ros1` | [Fetch Robotics Fetch](https://fetchrobotics.github.io/docs/) | ROS 1 Noetic | [docs/robot-platforms/fetch-ros1.md](docs/robot-platforms/fetch-ros1.md) |
+
+> [!WARNING]
+> The current version has not run on a real Fetch, so keep a person beside the robot, with its emergency stop at hand, for its first motions with it.
 
 ## 🚀 Quick Start
 
@@ -25,6 +34,8 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
     bash ./SETUP-DEVEL-MACHINE.bash
     ```
 
+    Reboot the machine, or log out and in again, so that your account may use Docker, then go back into `openrosde/`.
+
 2. Clone this platform into `extensions/` of the core:
 
     ```shell
@@ -34,18 +45,23 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 3. Switch to the platform, which also clones the Git submodules of every extension and applies their patches:
 
     ```shell
-    bash ./SWITCH-ROBOT-PLATFORM.bash fetch
+    bash ./SWITCH-ROBOT-PLATFORM.bash fetch-ros1
     ```
 
-4. Pull or build the Docker images, then run the container and build the Catkin workspaces:
+4. Pull or build the Docker images, then run the container:
 
     ```shell
     bash ./BUILD-DOCKER-IMAGE.bash
     bash ./RUN-DOCKER-CONTAINER.bash
+    ```
+
+5. Inside the container, build the Catkin workspaces:
+
+    ```shell
     openrosde-initialize-new-container
     ```
 
-5. Exit the container (`Ctrl+d`) and open the `tmux` session of the platform:
+6. Exit the container (`Ctrl+d`) and open the `tmux` session of the platform:
 
     ```shell
     bash ./RUN-TMUX-SESSION.bash
@@ -58,16 +74,15 @@ Update the platform with `git -C extensions/openrosde-platform-fetch pull`, then
 
 | Path                                        | Content                                                                                                                                                                                 |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `env/fetch.env`                             | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash fetch` copies to `.env.custom` of the core.                                                                     |
-| `docker/fetch-devel/Dockerfile`             | Platform image `fetch-devel`, built on the image `openrosde-base` of the core.                                                                                                          |
-| `docker/docker-compose-fetch.yaml`          | Docker Compose overlay of the platform.                                                                                                                                                 |
-| `ros/fetch_catkin_ws/`                      | Catkin workspace with `openrosde_fetch_launch`, `openrosde_fetch_teleop` (the relay of end effector twist commands), `openrosde_fetch_behaviors`, and the Git submodule `fetch_gazebo`. |
-| `tmux/fetch.panes`                          | Panes of the `tmux` sessions of the platform.                                                                                                                                           |
-| `terminator/fetch.config`                   | Terminator layouts of the platform, until `tmux` replaces them.                                                                                                                         |
+| `env/fetch-ros1.env`                        | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash fetch-ros1` copies to `.env.custom` of the core.                                                                |
+| `docker/fetch-ros1-devel/Dockerfile`        | Platform image `fetch-ros1-devel`, built on the image `openrosde-base-ros1` of the core.                                                                                                |
+| `docker/docker-compose-fetch-ros1.yaml`     | Docker Compose overlay of the platform.                                                                                                                                                 |
+| `ros1/fetch_catkin_ws/`                     | Catkin workspace with `openrosde_fetch_launch`, `openrosde_fetch_teleop` (the relay of end effector twist commands), `openrosde_fetch_behaviors`, and the Git submodule `fetch_gazebo`. |
+| `tmux/fetch-ros1.panes`                     | Panes of the `tmux` sessions of the platform.                                                                                                                                           |
 | `patches/`                                  | Patch of `fetch_gazebo` that adds to Gazebo the Cartesian twist controller that the real Fetch loads.                                                                                   |
-| `scripts/fetch/`                            | Restart of Chrony on the robot.                                                                                                                                                         |
+| `scripts/fetch-ros1/`                       | Restart of Chrony on the robot.                                                                                                                                                         |
 | `ci/`                                       | Check of the Fetch over `rosbridge` in Gazebo, which the CI runs in the container of the platform.                                                                                      |
-| `docs/robot-platforms/fetch.md`             | Documentation of the platform.                                                                                                                                                          |
+| `docs/robot-platforms/fetch-ros1.md`        | Documentation of the platform.                                                                                                                                                          |
 | `.github/workflows/test-with-openrosde.yml` | Workflow that tests this platform with the core of OpenRoSDE, as [Continuous Integration](#-continuous-integration) describes.                                                          |
 | `.gitmodules`                               | Git submodule of the Catkin workspace, which `bash ./scripts/update-git-submodules.bash` of the core clones.                                                                            |
 | `LICENSE`                                   | Text of the Apache License 2.0.                                                                                                                                                         |
@@ -77,35 +92,35 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 
 ## 📖 Documentation
 
-| Document                                                                                   | Description                                                      |
-| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [Robot Platforms / Fetch](docs/robot-platforms/fetch.md)                                   | Fetch Robotics Fetch configuration, simulation, and operation    |
-| [`openrosde_fetch_launch`](ros/fetch_catkin_ws/src/openrosde_fetch_launch/README.md)       | Launch files of the platform                                     |
-| [`openrosde_fetch_teleop`](ros/fetch_catkin_ws/src/openrosde_fetch_teleop/README.md)       | Launch files and relay node of end effector teleoperation        |
-| [`openrosde_fetch_behaviors`](ros/fetch_catkin_ws/src/openrosde_fetch_behaviors/README.md) | FlexBE behaviors of the platform                                 |
-| [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)         | Full setup guide of the core of OpenRoSDE                        |
-| [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)           | How OpenRoSDE finds the files of a cloned extension and tests it |
+| Document                                                                                    | Description                                                      |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Robot Platforms / Fetch](docs/robot-platforms/fetch-ros1.md)                               | Fetch Robotics Fetch configuration, simulation, and operation    |
+| [`openrosde_fetch_launch`](ros1/fetch_catkin_ws/src/openrosde_fetch_launch/README.md)       | Launch files of the platform                                     |
+| [`openrosde_fetch_teleop`](ros1/fetch_catkin_ws/src/openrosde_fetch_teleop/README.md)       | Launch files and relay node of end effector teleoperation        |
+| [`openrosde_fetch_behaviors`](ros1/fetch_catkin_ws/src/openrosde_fetch_behaviors/README.md) | FlexBE behaviors of the platform                                 |
+| [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)          | Full setup guide of the core of OpenRoSDE                        |
+| [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)            | How OpenRoSDE finds the files of a cloned extension and tests it |
 
 ## 🧪 Continuous Integration
 
 `.github/workflows/test-with-openrosde.yml` runs on every push to `dev` or `main`, on every pull request, and by hand (`workflow_dispatch`).
 It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde/.github/workflows/extension.yml@dev` with `core-ref: dev`, which publishes nothing:
 
-- It checks out the core on `dev` and clones the public extensions that `gitlab-ci/extensions.repos` of the core pins.
+- It checks out the core on `dev` and clones the public extensions that `ci/extensions.repos` of the core pins.
 - It checks out the commit under test in place of the pinned clone of this platform, so that a pull request from a fork is tested too.
 - It tests only the setups that activate this platform, and builds the image of the platform locally on the published images of the core.
 - It builds the Catkin workspaces in that image, then checks every launch entry point of the panes and runs `ci/check-in-container.bash` of this platform in a container with no network.
 - It also checks that no script of the CI can move a robot, and that the meshes of the workspaces convert into valid GLB files.
 
-The CI of the core of OpenRoSDE tests this platform at the commit that `gitlab-ci/extensions.repos` of the core pins: it builds or reuses the image `ghcr.io/openrosde/fetch-devel`, builds the Catkin workspaces in it, and checks every launch entry point of the panes.
-It publishes the image as `dev` or `main` from those branches of the core, and under the tag of a release of the core, such as `v3.0.0`.
+The CI of the core of OpenRoSDE tests this platform at the commit that `ci/extensions.repos` of the core pins: it builds or reuses the image `ghcr.io/openrosde/fetch-ros1-devel`, builds the Catkin workspaces in it, and checks every launch entry point of the panes.
+It publishes the image as `dev` or `main` from those branches of the core, and under the tag of each release of the core.
 
 In the container of every setup of the Fetch, with no network, `ci/check-in-container.bash` runs `ci/check-rosbridge.bash`, which reaches the Fetch through `rosbridge` alone, as a teleoperation application does:
 
 - It starts the Fetch in Gazebo without a GUI, `rosbridge` on port `9090` as `openrosde_launch:rosbridge_server_default.launch` starts it, and the relay of `fetch_teleop_default.launch`, with `ci/fetch_rosbridge_check.launch`.
 - The WebSocket client `ci/check-rosbridge.py` checks `/clock`, `/joint_states`, `/tf`, and `/tf_static`.
 - The client then publishes a `geometry_msgs/TwistStamped` on `fetch_ee_cmd_vel` and checks that the relay forwards it, clamped, to `/arm_controller/cartesian_twist/command` of the simulated arm, then sends zeros once the commands stop.
-- `ci/allowed-simulation-launches.txt` names the launch file, so that `gitlab-ci/check-no-motion.bash` of the core allows it.
+- `ci/allowed-simulation-launches.txt` names the launch file, so that `ci/check-no-motion.bash` of the core allows it.
 
 ## 🔗 External Resources
 
@@ -151,15 +166,15 @@ See [`LICENSE`](LICENSE) for the license, and [`NOTICE`](NOTICE) for the MIT not
 ## 📜 Third-Party Software
 
 This repository holds no third-party code apart from the Git submodule that it pins, which it does not redistribute, and the patch that it applies to it.
-The image `fetch-devel` and the Catkin workspace bring the third-party software below, each under its own license, as [`NOTICE`](NOTICE) records.
+The image `fetch-ros1-devel` and the Catkin workspace bring the third-party software below, each under its own license, as [`NOTICE`](NOTICE) records.
 
-| Component                                                                        | Source                                                                                                                                             | License                                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `fetch_gazebo` and `fetch_gazebo_demo`                                           | Git submodule from https://github.com/fetchrobotics/fetch_gazebo, branch `gazebo11`, commit `0dbf327`, with the patch of `patches/`                | [BSD-3-Clause](https://spdx.org/licenses/BSD-3-Clause.html) (Fetch Robotics, Inc.)           |
-| `fetch_description`                                                              | Debian package of `ros-noetic-fetch-ros` in the image `fetch-devel`, from https://github.com/fetchrobotics/fetch_ros                               | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Fetch Robotics, Inc.) |
-| The other packages of `fetch_ros` and `robot_controllers`                        | Debian packages of the image `fetch-devel`, from https://github.com/fetchrobotics/fetch_ros and https://github.com/fetchrobotics/robot_controllers | Per package, BSD or Apache-2.0                                                               |
-| ROS Noetic, Gazebo, FlexBE, and the other packages of the image `openrosde-base` | The core of OpenRoSDE, https://github.com/openrosde/openrosde                                                                                      | Per upstream, such as BSD, Apache-2.0, or MIT                                                |
+| Component                                                                             | Source                                                                                                                                                  | License                                                                                      |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `fetch_gazebo` and `fetch_gazebo_demo`                                                | Git submodule from https://github.com/fetchrobotics/fetch_gazebo, branch `gazebo11`, commit `0dbf327`, with the patch of `patches/`                     | [BSD-3-Clause](https://spdx.org/licenses/BSD-3-Clause.html) (Fetch Robotics, Inc.)           |
+| `fetch_description`                                                                   | Debian package of `ros-noetic-fetch-ros` in the image `fetch-ros1-devel`, from https://github.com/fetchrobotics/fetch_ros                               | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Fetch Robotics, Inc.) |
+| The other packages of `fetch_ros` and `robot_controllers`                             | Debian packages of the image `fetch-ros1-devel`, from https://github.com/fetchrobotics/fetch_ros and https://github.com/fetchrobotics/robot_controllers | Per package, BSD or Apache-2.0                                                               |
+| ROS Noetic, Gazebo, FlexBE, and the other packages of the image `openrosde-base-ros1` | The core of OpenRoSDE, https://github.com/openrosde/openrosde                                                                                           | Per upstream, such as BSD, Apache-2.0, or MIT                                                |
 
 > [!WARNING]
 > The meshes and the description of the Fetch in `fetch_description` are licensed under CC BY-NC-SA 4.0, which allows no commercial use.
-> The image `fetch-devel` redistributes them through `ros-noetic-fetch-ros`, so a commercial use of the image needs the agreement of the rights holder.
+> The image `fetch-ros1-devel` redistributes them through `ros-noetic-fetch-ros`, so a commercial use of the image needs the agreement of the rights holder.
