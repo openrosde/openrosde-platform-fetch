@@ -44,8 +44,9 @@ Another section of this file can add to these rules or name an exception, and th
 ### Branches & Commits
 
 - Land every change on `dev`, through a pull request from a branch of its own that starts from the latest `dev` of the remote.
-- Leave `main` to the maintainers, since it holds the released or published state, and `dev` reaches it only through a pull request that a maintainer asks for, such as the one of a release.
+- Leave `main` to the maintainers, since it is the default branch and holds only what is released or published, and `dev` reaches it only through a pull request that a maintainer asks for, such as the one of a release.
 - Never push to `dev` or `main`, which change only through pull requests, since GitHub does not stop the account of a maintainer.
+- Never delete `main` or `dev`, the two permanent branches of every repository.
 - Never force push to `dev` or `main`, and never rewrite published history.
 - Write a commit message as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/), `type: subject` or `type(scope): subject`, with one of the types `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, or `revert`, and an imperative, lowercase subject with no final period.
 - Mark a breaking change with `!` after the type and a `BREAKING CHANGE:` footer.
