@@ -8,6 +8,8 @@ It then advertises 'fetch_ee_cmd_vel' and publishes a 'geometry_msgs/TwistStampe
 exceeds the limit of the relay, until the relay forwards it, clamped, to '/arm_controller/cartesian_twist/command'.
 It then stops publishing and waits for the zero command that the relay sends once the input goes stale, so that the
 simulated arm holds its pose.
+Last, it asks the relay for the position control while it publishes again, and checks that no command follows the goal
+that holds the arm, since the arm would follow two controllers at once.
 It uses the standard library of Python only, and every request id starts with a random prefix of its own.
 """
 
@@ -30,6 +32,8 @@ ARM_JOINT_NAMES = [
 
 INPUT_TOPIC = "fetch_ee_cmd_vel"
 OUTPUT_TOPIC = "/arm_controller/cartesian_twist/command"
+HOLD_TOPIC = "/arm_controller/follow_joint_trajectory/goal"
+SWITCH_SERVICE = "/fetch_switch_controllers"
 
 # Command sent to the relay: a linear speed below its limit of 0.05 m/s, which it forwards as it is, and an angular
 # speed above its limit of 0.10 rad/s, which it clamps, so that the output proves that the relay handled the command.
@@ -172,6 +176,47 @@ def stamp_seconds(stamp):
     return stamp.get("secs", 0) + stamp.get("nsecs", 0) * 1e-9
 
 
+def check_switch(client, prefix, command):
+    """Switch the relay to the position control during a stream of commands, and return what is wrong, or None."""
+    client.send({"op": "subscribe", "id": prefix + "subscribe" + HOLD_TOPIC, "topic": HOLD_TOPIC, "type": "control_msgs/FollowJointTrajectoryActionGoal"})
+    client.send({"op": "advertise", "id": prefix + "advertise-again", "topic": INPUT_TOPIC, "type": "geometry_msgs/TwistStamped"})
+    started = time.monotonic()
+    switch_at, answered_at, next_send = started + 2.0, None, started
+    forwarded_stamps, hold_stamp, answer = [], None, None
+    while time.monotonic() < started + 30.0 and (answered_at is None or time.monotonic() < answered_at + 1.0):
+        if time.monotonic() >= next_send:
+            client.send({"op": "publish", "id": prefix + "publish", "topic": INPUT_TOPIC, "msg": command})
+            next_send += 0.05
+        if switch_at is not None and time.monotonic() >= switch_at:
+            client.send({"op": "call_service", "id": prefix + "switch", "service": SWITCH_SERVICE, "args": {"fetch_controller_name": "position_control"}})
+            switch_at = None
+        message = client.receive(timeout=max(0.0, next_send - time.monotonic()))
+        if not message:
+            continue
+        if message.get("op") == "service_response" and message.get("id") == prefix + "switch":
+            answer, answered_at = message, time.monotonic()
+        elif message.get("op") == "publish" and message.get("topic") == OUTPUT_TOPIC:
+            forwarded_stamps.append(stamp_seconds(message["msg"]["header"]["stamp"]))
+        elif message.get("op") == "publish" and message.get("topic") == HOLD_TOPIC:
+            hold_stamp = stamp_seconds(message["msg"]["header"]["stamp"])
+    client.send({"op": "unadvertise", "id": prefix + "unadvertise", "topic": INPUT_TOPIC})
+    client.send({"op": "unsubscribe", "id": prefix + "subscribe" + HOLD_TOPIC, "topic": HOLD_TOPIC})
+    if answer is None:
+        return "the relay did not answer on '{0}' within 28 s".format(SWITCH_SERVICE)
+    if not answer.get("result") or not answer.get("values", {}).get("success"):
+        return "the relay refused the position control: {0}".format(answer.get("values"))
+    if hold_stamp is None:
+        return "the relay sent no goal that holds the arm on '{0}'".format(HOLD_TOPIC)
+    before = [stamp for stamp in forwarded_stamps if stamp <= hold_stamp]
+    after = [stamp for stamp in forwarded_stamps if stamp > hold_stamp]
+    if not before:
+        return "the relay forwarded no command before the switch, so the check proves nothing"
+    if after:
+        return "the relay forwarded {0} more commands, until {1:.2f} s after the goal that holds the arm".format(len(after), max(after) - hold_stamp)
+    print("The relay forwarded {0} commands, then held the arm, and forwarded none of those that still came.".format(len(before)), flush=True)
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--host", default="127.0.0.1")
@@ -273,6 +318,7 @@ def main():
             names = message["msg"].get("name", [])
             if all(name in names for name in ARM_JOINT_NAMES):
                 last_arm_positions = [message["msg"]["position"][names.index(name)] for name in ARM_JOINT_NAMES]
+    switch_error = check_switch(client, prefix, command) if stopped else None
     for topic in subscriptions:
         client.send({"op": "unsubscribe", "id": prefix + "subscribe" + topic, "topic": topic})
     client.close()
@@ -280,6 +326,8 @@ def main():
         raise SystemExit("FAIL: the relay never sent a zero command on '{0}' once the commands stopped.".format(OUTPUT_TOPIC))
     moved = max(abs(after - before) for before, after in zip(arm_positions, last_arm_positions))
     print("The relay sent a zero command once the commands stopped, and the simulated arm joints moved by up to {0:.4f} rad.".format(moved), flush=True)
+    if switch_error:
+        raise SystemExit("FAIL: " + switch_error + ".")
     print("PASS: the Fetch answered over 'rosbridge' alone in {0:.0f} s.".format(time.monotonic() - started), flush=True)
 
 

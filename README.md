@@ -120,6 +120,7 @@ In the container of every setup of the Fetch, with no network, `ci/check-in-cont
 - It starts the Fetch in Gazebo without a GUI, `rosbridge` on port `9090` as `openrosde_launch:rosbridge_server_default.launch` starts it, and the relay of `fetch_teleop_default.launch`, with `ci/fetch_rosbridge_check.launch`.
 - The WebSocket client `ci/check-rosbridge.py` checks `/clock`, `/joint_states`, `/tf`, and `/tf_static`.
 - The client then publishes a `geometry_msgs/TwistStamped` on `fetch_ee_cmd_vel` and checks that the relay forwards it, clamped, to `/arm_controller/cartesian_twist/command` of the simulated arm, then sends zeros once the commands stop.
+- It last asks the relay to hold the arm while it still publishes, and checks that no command follows the goal that holds the arm.
 - `ci/allowed-simulation-launches.txt` names the launch file, so that `ci/check-no-motion.bash` of the core allows it.
 
 ## 🔗 External Resources

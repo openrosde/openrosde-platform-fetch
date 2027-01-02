@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The relay of the twist commands takes `command_timeout`, the age above which a command is stale, for an input device that sends less than 20 commands per second (#11).
+
+### Fixed
+
+- The relay stops the twist commands before the arm holds its pose, so the arm no longer follows two controllers at once, and a switch without an answer of the arm is refused after five seconds (#11).
+
 ## [4.0.0-beta.1] - 2026-12-31
 
 Version 4 of the Fetch follows the new names of OpenRoSDE, and stays on ROS 1, since no driver on ROS 2 was found for this robot.
