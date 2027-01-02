@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Fixed
 
-- The simulated base turns as fast as it is asked to, so that the navigation no longer gives up on a turn (#10).
+- The simulated base turns as fast as it is asked to, right after a fast motion too, so that the navigation no longer gives up on a turn (#10).
 - The example behavior sends its waypoints in the frame of the map, and no longer in that of the odometry, which drifts (#10).
 
 ## [4.0.0-beta.1] - 2026-12-31

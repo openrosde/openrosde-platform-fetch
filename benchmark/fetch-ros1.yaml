@@ -7,7 +7,8 @@ tolerance: 0.35
 # Options of 'benchmark/record_robot.py' of the core: the model of the robot in Gazebo, and the origin of the map in its world.
 recorder: [--model, fetch]
 
-# Settings of 'openrois-adapter-rosbridge', whose places are the marks, with room around each, and the start of the robot, as x, y, and heading on the map.
+# Settings of 'openrois-adapter-rosbridge', whose places are the marks and the place where each mission starts, as x, y, and heading on the map.
+# They lie in the open area of the map, since the robot starts at 0.0,0.0 in a passage between two walls, where its navigation hesitates.
 # The speed is the default one of the navigation of the robot.
 openrois:
   engine_id: fetch
@@ -18,7 +19,7 @@ openrois:
   navigation:
     action: /move_base
     places:
-      mark_a: 1.5,0.0,0.0
-      mark_b: 0.9,1.35,0.0
-      mark_c: 1.5,-1.5,0.0
-      home: 0.0,0.0,0.0
+      mark_a: 4.5,0.0,0.0
+      mark_b: 2.5,1.5,0.0
+      mark_c: 3.0,-1.5,0.0
+      home: 2.0,0.0,0.0
