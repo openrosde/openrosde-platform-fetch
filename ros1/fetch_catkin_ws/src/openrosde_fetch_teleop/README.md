@@ -37,6 +37,8 @@ Parameters:
 - `command_out_topic`: Output topic consumed by the Fetch Cartesian twist controller. Defaults to `/arm_controller/cartesian_twist/command`.
 - `start_in_velocity_control`: If `true`, teleoperation is live on launch with no manual switch. Defaults to `true`.
 - `send_period`: Steady send period in seconds. Fetch needs a continuous stream or the arm can fall. Defaults to `0.050`.
+- `command_timeout`: Age in seconds above which a command is stale and the arm stops. Raise it for an input device that sends less than 20 commands per second, and the arm then moves for that much longer once the commands end. Defaults to `send_period`.
+- `action_server_timeout`: Longest wait in seconds for the action server of the arm before a switch to the position control is refused. Defaults to `5.0`.
 - `max_linear_velocity`: Maximum linear velocity in m/s. Keep it small for safety. Defaults to `0.05`.
 - `max_angular_velocity`: Maximum angular velocity in rad/s. Keep it small for safety. Defaults to `0.10`.
 
@@ -49,7 +51,7 @@ The relay forwards the commands only while they keep coming, so a client that st
 
 The service `fetch_switch_controllers` toggles the internal forwarding state. It is not required for normal teleoperation because the node starts in velocity control.
 
-Disable forwarding and hold the current arm position:
+Disable forwarding and hold the current arm position, which the node does in this order, so that the arm never follows both controllers, and it goes back to forwarding when the arm does not hold:
 
 ```shell
 rosservice call /fetch_switch_controllers "fetch_controller_name: 'position_control'"

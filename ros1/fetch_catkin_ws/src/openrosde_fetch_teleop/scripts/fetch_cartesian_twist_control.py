@@ -17,12 +17,13 @@ Ported from the Fetch-era fetch_servoing package (author: Gustavo Garcia) into O
 """
 
 import math
+import threading
 
 import rospy
 from rospy import Duration
 from geometry_msgs.msg import Twist, TwistStamped
 from sensor_msgs.msg import JointState
-from actionlib import SimpleActionClient
+from actionlib import GoalStatus, SimpleActionClient
 from control_msgs.msg import FollowJointTrajectoryAction, FollowJointTrajectoryGoal
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 from openrosde_fetch_teleop.srv import FetchSwitchController, FetchSwitchControllerResponse
@@ -38,6 +39,10 @@ class FetchCartesianTwistControlNode(object):
         # Time between outgoing messages.
         # Fetch needs a steady stream (at least 20 Hz) even when zero, otherwise the arm can fall.
         self.send_period = rospy.get_param("~send_period", 0.050)
+        # Age above which a command is stale and the arm stops, which an input device slower than the send period has to raise.
+        self.command_timeout = rospy.get_param("~command_timeout", self.send_period)
+        # Longest wait for the action server of the arm before a switch to the position control is refused.
+        self.action_server_timeout = rospy.get_param("~action_server_timeout", 5.0)
         # Safety limits.
         # Keep these small so there is always time to reach the stop button.
         self.max_linear_velocity = rospy.get_param("~max_linear_velocity", 0.05)
@@ -55,6 +60,11 @@ class FetchCartesianTwistControlNode(object):
 
         self.incoming_cmd_vel = None
         self.incoming_cmd_vel_last_timestamp = None
+
+        # A command goes out, and the active control changes, only with this lock, so that no command follows a change.
+        self.control_lock = threading.Lock()
+        # Only one switch runs at a time.
+        self.switch_lock = threading.Lock()
 
         self.twist_pub = rospy.Publisher(self.command_out_topic, TwistStamped, queue_size=5)
         rospy.Subscriber(self.input_twist_topic, TwistStamped, self.incoming_cmd_vel_callback)
@@ -98,14 +108,20 @@ class FetchCartesianTwistControlNode(object):
         command_age = rospy.Time.now() - last_timestamp
         # Set a stale command to zero (deadman) so the arm holds its pose.
         # The age is negative when the clock went back, such as after a reset of the simulation, and the command stays at zero once the clock catches up.
-        if not Duration(0) <= command_age <= Duration(self.send_period):
+        if not Duration(0) <= command_age <= Duration(self.command_timeout):
             command.twist = Twist()
 
         velocity = TwistStamped()
         velocity.header.stamp = rospy.Time.now()
         velocity.header.frame_id = command.header.frame_id
         velocity.twist = command.twist
-        self.twist_pub.publish(velocity)
+        with self.control_lock:
+            if self.active_control == "velocity_control":
+                self.twist_pub.publish(velocity)
+
+    def set_active_control(self, name):
+        with self.control_lock:
+            self.active_control = name
 
     def joint_state_callback(self, msg):
         for joint in msg.name:
@@ -114,9 +130,13 @@ class FetchCartesianTwistControlNode(object):
                 self.current_arm_joint_positions[idx] = msg.position[msg.name.index(joint)]
 
     def hold_current_arm_position(self):
+        """Stop the twist commands, then hold the arm where it is, and go back to the twist commands when the hold fails."""
         rospy.loginfo("Holding current arm position via arm_controller/follow_joint_trajectory...")
         arm_client = SimpleActionClient("arm_controller/follow_joint_trajectory", FollowJointTrajectoryAction)
-        arm_client.wait_for_server()
+        # Wait for the server while the twist commands still go out, since the arm can fall without a steady stream.
+        if not arm_client.wait_for_server(rospy.Duration(self.action_server_timeout)):
+            rospy.logerr("The action server of the arm did not answer within %.1f s. Not switching.", self.action_server_timeout)
+            return False
 
         target = list(self.current_arm_joint_positions)
         if all(x == 0.0 for x in target):
@@ -135,12 +155,22 @@ class FetchCartesianTwistControlNode(object):
         goal = FollowJointTrajectoryGoal()
         goal.trajectory = trajectory
         goal.goal_time_tolerance = rospy.Duration(0.0)
+        # Stop the twist commands right before the goal, so that the arm never follows both.
+        self.set_active_control("position_control")
         arm_client.send_goal(goal)
-        arm_client.wait_for_result(rospy.Duration(6.0))
+        if not arm_client.wait_for_result(rospy.Duration(6.0)) or arm_client.get_state() != GoalStatus.SUCCEEDED:
+            rospy.logerr("The arm did not hold its position: %s", arm_client.get_goal_status_text() or "no result within 6 s")
+            arm_client.cancel_goal()
+            self.set_active_control("velocity_control")
+            return False
         rospy.loginfo("...arm position held.")
         return True
 
     def switch_controllers_callback(self, request):
+        with self.switch_lock:
+            return self.switch_controllers(request)
+
+    def switch_controllers(self, request):
         response = FetchSwitchControllerResponse()
         response.success = False
 
@@ -148,7 +178,6 @@ class FetchCartesianTwistControlNode(object):
         if name == "position_control":
             if self.active_control == "velocity_control":
                 if self.hold_current_arm_position():
-                    self.active_control = "position_control"
                     response.success = True
                     rospy.logwarn("Active controller is now position control.")
                 else:
@@ -157,7 +186,7 @@ class FetchCartesianTwistControlNode(object):
                 rospy.logwarn("Active controller is already position control.")
         elif name == "velocity_control":
             if self.active_control == "position_control":
-                self.active_control = "velocity_control"
+                self.set_active_control("velocity_control")
                 response.success = True
                 rospy.logwarn("Active controller is now velocity control.")
             else:
