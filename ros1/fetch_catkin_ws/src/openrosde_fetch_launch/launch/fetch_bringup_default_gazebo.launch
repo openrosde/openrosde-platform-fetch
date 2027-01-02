@@ -2,11 +2,21 @@
 
 <launch>
 
+  <!-- Open the window of Gazebo, which a check without a screen leaves out. -->
+  <arg name="gui" default="true" />
+
   <!-- https://fetchrobotics.github.io/docs/gazebo.html -->
 
-  <include file="$(find fetch_gazebo)/launch/playground.launch" />
+  <include file="$(find fetch_gazebo)/launch/playground.launch">
+    <arg name="gui" value="$(arg gui)" />
+  </include>
+
+  <!-- Replace the upstream integral gains of the wheels, 'i: 0.5', which the include above loads. -->
+  <!-- They do not overcome the friction of the casters in time, so that the base turns in place at less than half of a slow speed, and 'move_base' gives up on a goal that needs a long turn. -->
+  <param name="/gazebo/l_wheel_joint/velocity/i" value="20.0" />
+  <param name="/gazebo/r_wheel_joint/velocity/i" value="20.0" />
 
   <!-- Maximize the Gazebo window after it opens. -->
-  <node name="maximize_gazebo" pkg="openrosde_launch" type="maximize-app-window.bash" args="Gazebo" />
+  <node if="$(arg gui)" name="maximize_gazebo" pkg="openrosde_launch" type="maximize-app-window.bash" args="Gazebo" />
 
 </launch>

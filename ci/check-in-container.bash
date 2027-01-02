@@ -18,8 +18,15 @@ if [ "${OPENROSDE_ROBOT_PLATFORM}" != "fetch-ros1" ]; then
   exit 0
 fi
 
+# Run every check even when an earlier one fails.
+OPENROSDE_FETCH_EXIT_CODE=0
+
 # Check the limits and the stop of the relay first, on commands and a clock that the check makes up, which starts no node.
-PYTHONDONTWRITEBYTECODE=1 python3 "${OPENROSDE_FETCH_CI_DIR}/check-relay.py" || exit 1
+PYTHONDONTWRITEBYTECODE=1 python3 "${OPENROSDE_FETCH_CI_DIR}/check-relay.py" || OPENROSDE_FETCH_EXIT_CODE=1
 
 # Check the Fetch over 'rosbridge'.
-bash "${OPENROSDE_FETCH_CI_DIR}/check-rosbridge.bash"
+bash "${OPENROSDE_FETCH_CI_DIR}/check-rosbridge.bash" || OPENROSDE_FETCH_EXIT_CODE=1
+
+# Drive the Fetch to both waypoints of its example behavior, for a single lap.
+bash "${OPENROSDE_FETCH_CI_DIR}/check-example-behavior.bash" 1 || OPENROSDE_FETCH_EXIT_CODE=1
+exit "${OPENROSDE_FETCH_EXIT_CODE}"
