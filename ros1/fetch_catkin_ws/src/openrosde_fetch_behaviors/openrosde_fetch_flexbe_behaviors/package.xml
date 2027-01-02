@@ -18,7 +18,7 @@
   <exec_depend>rospy</exec_depend>
   <exec_depend>flexbe_core</exec_depend>
   <exec_depend>flexbe_states</exec_depend>
-  <exec_depend>flexbe_navigation_states</exec_depend>
+  <exec_depend>openrosde_flexbe_states</exec_depend>
 
   <export>
     <flexbe_behaviors />

@@ -124,7 +124,7 @@ The CI of OpenRoSDE checks this path in Gazebo with `ci/check-rosbridge.bash`, a
 
 ## 🧪 FlexBE Behavior
 
-The `openrosde_fetch_flexbe_behaviors` package provides an example behavior that loops navigation between two waypoints using `MoveBaseState` and `WaitState`.
+The `openrosde_fetch_flexbe_behaviors` package provides an example behavior that loops navigation between two waypoints using `MoveBaseState` of `openrosde_flexbe_states` of the core and `WaitState`.
 
 To start the FlexBE behavior engine and app:
 
