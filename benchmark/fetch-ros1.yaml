@@ -1,0 +1,24 @@
+# Settings of the Fetch on ROS 1 for the benchmark of OpenRoSDE, which 'docs/benchmark.md' of the core describes.
+# 'ci/start-simulation.bash' starts its simulation.
+
+# Largest distance at which the robot has reached a mark, in meters, with the tolerance of its planner and the error of its localization.
+tolerance: 0.5
+
+# Options of 'benchmark/record_robot.py' of the core: the model of the robot in Gazebo, and the origin of the map in its world.
+recorder: [--model, fetch]
+
+# Settings of 'openrois-adapter-rosbridge', whose places are the marks, with room around each, and the start of the robot, as x, y, and heading on the map.
+# The speed is the default one of the navigation of the robot.
+openrois:
+  engine_id: fetch
+  ros_version: 1
+  pose:
+    map_frame: map
+    robot_frame: base_link
+  navigation:
+    action: /move_base
+    places:
+      mark_a: 1.5,0.0,0.0
+      mark_b: 0.9,1.35,0.0
+      mark_c: 1.5,-1.5,0.0
+      home: 0.0,0.0,0.0

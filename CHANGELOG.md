@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 ### Added
 
 - The tests run the example behavior on ROS 1 in Gazebo and check that the robot follows each move, and that it stops when the behavior stops (#10).
+- The robot takes part in the benchmark of OpenRoSDE, which gives every robot the same missions in simulation, and the CI runs each mission once (#10).
 
 ### Fixed
 
